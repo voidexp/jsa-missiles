@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b6bgw302a0sk7"]
+
+[ext_resource type="PackedScene" uid="uid://cv5tl2u283wyr" path="res://entities/lootable_item/lootable_item.tscn" id="1_aew78"]
+[ext_resource type="PackedScene" uid="uid://c271b8hlokfdr" path="res://mods/missiles/entities/rocket_launcher/model.glb" id="2_ejm1n"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_kqqte"]
+height = 0.80700684
+radius = 0.119628906
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kqqte"]
+size = Vector3(0.22265625, 0.08300781, 0.2590332)
+
+[node name="RocketLauncherItem" unique_id=277218607 instance=ExtResource("1_aew78")]
+mass = 30.0
+
+[node name="Loot" parent="." index="1" unique_id=64386134]
+res_type = &"rocket_launcher"
+
+[node name="Model" parent="." index="3" unique_id=460867383 instance=ExtResource("2_ejm1n")]
+
+[node name="Collider" type="CollisionShape3D" parent="." index="4" unique_id=2007247131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0011261106, 0.22727278)
+shape = SubResource("CylinderShape3D_kqqte")
+
+[node name="Collider2" type="CollisionShape3D" parent="." index="5" unique_id=1661852266]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0011261106, 0.21006086)
+shape = SubResource("BoxShape3D_kqqte")

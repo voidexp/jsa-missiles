@@ -1,0 +1,33 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Junkyard Space Agency\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-18 23:30+0000\n"
+"PO-Revision-Date: 2025-08-26 22:55+0000\n"
+"Last-Translator: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "ERR_USE_ROCKET_LAUNCHER"
+msgstr "Need a rocket launcher"
+
+msgid "FIRE_EXTINGUISHER_SHORT_NAME"
+msgstr "Fire Extinguisher"
+
+msgid "FIRE_EXTINGUISHER_DESCRIPTION"
+msgstr "Foam-type fire extinguisher.\nRemove the pin before use.\nDo not use on electric appliances!"
+
+msgid "ROCKET_LAUNCHER_SHORT_NAME"
+msgstr "Rocket Launcher"
+
+msgid "ROCKET_LAUNCHER_DESCRIPTION"
+msgstr "Makeshift rocket launcher tube.\nCan be remotely activated with a switch, or button."
+
+msgid "MISSILE_SHORT_NAME"
+msgstr "Missile"
+
+msgid "MISSILE_DESCRIPTION"
+msgstr "Unguided missile, made from a repurposed extinguisher.\nDetonates on proximity."

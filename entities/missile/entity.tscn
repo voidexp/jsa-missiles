@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://cnxwces530sym"]
+
+[ext_resource type="PackedScene" uid="uid://ftt8x66rmrd3" path="res://mods/missiles/entities/missile/model.glb" id="2_2h70g"]
+[ext_resource type="Script" uid="uid://d32gkl5xq5y00" path="res://mods/missiles/entities/missile/entity.gd" id="2_4ctwb"]
+[ext_resource type="PackedScene" uid="uid://yrk2yd3tp14l" path="res://mods/00_jsa/vfx/explosion/explosion.tscn" id="2_50jtd"]
+[ext_resource type="PackedScene" uid="uid://cbdbk8je7ooxt" path="res://mods/00_jsa/parts/engines/rcs/thruster.tscn" id="3_2h70g"]
+[ext_resource type="Script" uid="uid://dnumrd8jhma6w" path="res://caps/loot.gd" id="3_k630v"]
+[ext_resource type="Script" uid="uid://6xp2x2hmnk0t" path="res://caps/storage.gd" id="4_1rn4r"]
+[ext_resource type="Script" uid="uid://dbpxe1r2rbx43" path="res://caps/motion.gd" id="4_50jtd"]
+[ext_resource type="Script" uid="uid://duxtj5x3ir3k4" path="res://components/resource_container.gd" id="5_315qn"]
+[ext_resource type="Script" uid="uid://ck2wr3gwvuu14" path="res://caps/propulsion.gd" id="6_315qn"]
+[ext_resource type="Script" uid="uid://2q87ow5m2y6f" path="res://caps/devctl.gd" id="8_yrnys"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yrnys"]
+radius = 10.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_knfq5"]
+height = 0.42189026
+radius = 0.09375
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_vwwhl"]
+radius = 0.070512295
+
+[node name="Missile" type="RigidBody3D" unique_id=277218607]
+top_level = true
+collision_layer = 16777220
+collision_mask = 5
+mass = 10.0
+script = ExtResource("2_4ctwb")
+fuse_arm_delay = 1.2
+explosion_vfx = ExtResource("2_50jtd")
+
+[node name="ProximityArea" type="Area3D" parent="." unique_id=440878764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.61073124, 0)
+collision_layer = 0
+collision_mask = 4
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=1846984535]
+shape = SubResource("SphereShape3D_yrnys")
+
+[node name="SelfDestroyTimer" type="Timer" parent="." unique_id=2034495072]
+wait_time = 5.0
+autostart = true
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=1775397222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40233612, 0)
+shape = SubResource("CylinderShape3D_knfq5")
+debug_fill = false
+
+[node name="Collider2" type="CollisionShape3D" parent="." unique_id=948643341]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06895064, 0)
+shape = SubResource("SphereShape3D_vwwhl")
+debug_fill = false
+
+[node name="Thruster" parent="." unique_id=651298456 instance=ExtResource("3_2h70g")]
+
+[node name="MassConverter" parent="Thruster" index="2" unique_id=1861940480]
+inputs = Dictionary[StringName, Dictionary]({
+&"oxygen_gas": {
+&"amount": 0,
+&"container": NodePath("../../Storage/Propellant")
+}
+})
+
+[node name="ReactionEngine" parent="Thruster" index="4" unique_id=1306475370]
+usage = 1
+thrust = 0.5
+isp = 110.0
+
+[node name="Loot" type="Node" parent="." unique_id=64386134 node_paths=PackedStringArray("interactable")]
+script = ExtResource("3_k630v")
+res_type = &"missile"
+despawn_time = 300.0
+interactable = NodePath("..")
+
+[node name="Motion" type="Node" parent="." unique_id=1348594848]
+script = ExtResource("4_50jtd")
+driver = 1
+
+[node name="Model" parent="." unique_id=1983228818 instance=ExtResource("2_2h70g")]
+
+[node name="Storage" type="Node" parent="." unique_id=1045432189]
+script = ExtResource("4_1rn4r")
+metadata/_custom_type_script = "uid://6xp2x2hmnk0t"
+
+[node name="Propellant" type="Node" parent="Storage" unique_id=882110789]
+script = ExtResource("5_315qn")
+type = 3
+capacity = 1000000
+volume = 0.01
+allowed_resources = Array[StringName]([&"oxygen_gas"])
+contents = Dictionary[int, Dictionary]({
+0: {
+&"amount": 1000000,
+&"res_type": &"oxygen_gas"
+}
+})
+input_count = 0
+output_count = 0
+metadata/_custom_type_script = "uid://duxtj5x3ir3k4"
+
+[node name="Propulsion" type="Node" parent="." unique_id=97107088]
+script = ExtResource("6_315qn")
+metadata/_custom_type_script = "uid://ck2wr3gwvuu14"
+
+[node name="Devctl" type="Node" parent="." unique_id=1409584051]
+script = ExtResource("8_yrnys")
+metadata/_custom_type_script = "uid://2q87ow5m2y6f"
+
+[connection signal="body_entered" from="ProximityArea" to="." method="_on_body_entered"]
+[connection signal="timeout" from="SelfDestroyTimer" to="." method="_explode"]
+
+[editable path="Thruster"]

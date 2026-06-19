@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://5kquly4h7ksn"]
+
+[ext_resource type="Script" uid="uid://dd5ty1xhr1rbg" path="res://mods/missiles/parts/rocket_launcher/part.gd" id="1_uidcb"]
+[ext_resource type="PackedScene" uid="uid://cnxwces530sym" path="res://mods/missiles/entities/missile/entity.tscn" id="2_bqaj7"]
+[ext_resource type="PackedScene" uid="uid://c271b8hlokfdr" path="res://mods/missiles/entities/rocket_launcher/model.glb" id="2_wbh84"]
+[ext_resource type="PackedScene" uid="uid://dtjefj4ydtxr2" path="res://mods/missiles/parts/rocket_launcher/placeholder.glb" id="3_ngthh"]
+[ext_resource type="PackedScene" uid="uid://ftt8x66rmrd3" path="res://mods/missiles/entities/missile/model.glb" id="3_xnfy1"]
+[ext_resource type="PackedScene" uid="uid://bdo2tgx5jqjih" path="res://mods/00_jsa/parts/attachments/triangle/triangle_slab.tscn" id="4_swy06"]
+[ext_resource type="PackedScene" uid="uid://0dte167vhs0k" path="res://mods/00_jsa/parts/attachments/quad/quad_slab.tscn" id="5_r2ina"]
+[ext_resource type="PackedScene" uid="uid://bxxn6iinminob" path="res://mods/00_jsa/parts/attachments/pentagon/pentagon_slab.tscn" id="6_m8iav"]
+[ext_resource type="PackedScene" uid="uid://cnip8dcs1ow8r" path="res://mods/00_jsa/parts/attachments/hexagon/hexagon_slab.tscn" id="7_uidcb"]
+[ext_resource type="Script" uid="uid://duxtj5x3ir3k4" path="res://components/resource_container.gd" id="8_uwhbx"]
+[ext_resource type="Script" uid="uid://hm8joioicitc" path="res://components/resource_converter.gd" id="9_qafwq"]
+[ext_resource type="Script" uid="uid://dteajmmdpxpkq" path="res://components/device.gd" id="10_d737h"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ngthh"]
+height = 0.80700684
+radius = 0.119628906
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_bqaj7"]
+height = 0.8121948
+radius = 0.13720703
+
+[node name="RocketLauncher" type="Area3D" unique_id=1554916163 groups=["interactables"]]
+collision_layer = 83886080
+collision_mask = 0
+input_ray_pickable = false
+monitoring = false
+monitorable = false
+script = ExtResource("1_uidcb")
+missile_entity = ExtResource("2_bqaj7")
+missile_model = ExtResource("3_xnfy1")
+center_of_mass = Vector3(0, 0, 0.227)
+attachments = Array[NodePath]([NodePath("TriangleSlab"), NodePath("QuadSlab"), NodePath("PentagonSlab"), NodePath("HexagonSlab")])
+terminal_attachment_types = Array[int]([3, 4, 5, 6])
+terminal_mounts = 1
+extension_mounts = 0
+metadata/interactable = {
+&"actions": {
+1: {
+&"enabled": true,
+&"text": "Load"
+},
+2: {
+&"enabled": false,
+&"text": ""
+},
+4: {
+&"enabled": false,
+&"text": ""
+},
+8: {
+&"enabled": false,
+&"text": ""
+},
+16: {
+&"enabled": true,
+&"text": "Configure"
+},
+32: {
+&"enabled": false,
+&"text": ""
+}
+},
+&"feedback": null,
+&"receiver": NodePath("."),
+&"userdata": null
+}
+
+[node name="Model" parent="." unique_id=879707314 instance=ExtResource("2_wbh84")]
+
+[node name="PlaceholderModel" parent="." unique_id=427703991 instance=ExtResource("3_ngthh")]
+visible = false
+
+[node name="Collider" type="CollisionShape3D" parent="." unique_id=275159142 groups=["extra_collision_shapes"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0011261106, 0.22727278)
+visible = false
+shape = SubResource("CylinderShape3D_ngthh")
+disabled = true
+
+[node name="InteractionShape" type="CollisionShape3D" parent="." unique_id=899910001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0014678836, 0.22727278)
+shape = SubResource("CylinderShape3D_bqaj7")
+
+[node name="TriangleSlab" parent="." unique_id=1791730725 instance=ExtResource("4_swy06")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+visible = false
+mounts = 1
+
+[node name="QuadSlab" parent="." unique_id=208888844 instance=ExtResource("5_r2ina")]
+transform = Transform3D(-4.371139e-08, 4.371139e-08, -1, 1, 1.9106855e-15, -4.371139e-08, 0, -1, -4.371139e-08, 0, 0, 0)
+visible = false
+mounts = 1
+
+[node name="PentagonSlab" parent="." unique_id=714527020 instance=ExtResource("6_m8iav")]
+transform = Transform3D(-0.309017, -1.3507561e-08, 0.95105654, -0.95105654, 2.139388e-09, -0.309017, 2.1393873e-09, -1, -1.3507561e-08, 0, 0, 0)
+visible = false
+mounts = 1
+
+[node name="HexagonSlab" parent="." unique_id=1443336930 instance=ExtResource("7_uidcb")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+visible = false
+mounts = 1
+
+[node name="Container" type="Node" parent="." unique_id=852073193]
+script = ExtResource("8_uwhbx")
+type = 1
+capacity = 5000
+allowed_resources = Array[StringName]([&"missile"])
+input_count = 0
+output_count = 0
+metadata/_custom_type_script = "uid://duxtj5x3ir3k4"
+
+[node name="Launcher" type="Node" parent="." unique_id=794143922]
+script = ExtResource("9_qafwq")
+inputs = Dictionary[StringName, Dictionary]({
+&"missile": {
+&"amount": 1,
+&"container": NodePath("../Container")
+}
+})
+cycle = 0.001
+enabled = false
+autodisable = true
+one_shot = true
+metadata/_custom_type_script = "uid://hm8joioicitc"
+
+[node name="Trigger" type="Node" parent="." unique_id=1832465515 node_paths=PackedStringArray("converters")]
+script = ExtResource("10_d737h")
+converters = [NodePath("../Launcher")]
+require_energy = false
+metadata/_custom_type_script = "uid://dteajmmdpxpkq"

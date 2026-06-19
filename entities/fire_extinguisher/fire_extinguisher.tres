@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bnu08b7my5ap6"]
+
+[ext_resource type="Texture2D" uid="uid://cseygyp01trf0" path="res://mods/00_jsa/parts/life_support/fire_extinguisher/fire_extinguisher_diffuse_2k.png" id="1_x4p3y"]
+[ext_resource type="Texture2D" uid="uid://bhkfoljdsr6b4" path="res://mods/00_jsa/parts/life_support/fire_extinguisher/fire_extinguisher_combined_2k.png" id="2_doebc"]
+[ext_resource type="Texture2D" uid="uid://bu3x8jfogeekf" path="res://mods/00_jsa/parts/life_support/fire_extinguisher/fire_extinguisher_normal_2k.png" id="3_uuytc"]
+
+[resource]
+resource_name = "FireExtinguisher"
+albedo_texture = ExtResource("1_x4p3y")
+metallic = 1.0
+metallic_texture = ExtResource("2_doebc")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_doebc")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_uuytc")
+ao_enabled = true
+ao_light_affect = 0.15

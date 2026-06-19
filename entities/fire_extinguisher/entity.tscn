@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://ca705clhly5qe"]
+
+[ext_resource type="PackedScene" uid="uid://cv5tl2u283wyr" path="res://entities/lootable_item/lootable_item.tscn" id="1_7t2hr"]
+[ext_resource type="PackedScene" uid="uid://cjmdwd04i8t28" path="res://mods/missiles/entities/fire_extinguisher/model.glb" id="2_k0phf"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k0phf"]
+height = 0.4638672
+radius = 0.091796875
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dn6de"]
+size = Vector3(0.3139038, 0.099121094, 0.10839844)
+
+[node name="FireExtinguisherItem" unique_id=277218607 instance=ExtResource("1_7t2hr")]
+
+[node name="CollisionShape3D" parent="." index="0" unique_id=1775397222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.087402344, 0)
+shape = SubResource("CylinderShape3D_k0phf")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." index="1" unique_id=506157098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.022125244, 0.35131836, 0)
+shape = SubResource("BoxShape3D_dn6de")
+debug_fill = false
+
+[node name="Loot" parent="." index="2" unique_id=64386134]
+res_type = &"fire_extinguisher"
+
+[node name="Model" parent="." index="4" unique_id=981758488 instance=ExtResource("2_k0phf")]
